@@ -1,0 +1,124 @@
+[
+  {
+    "id": "trial-piano-theory-1",
+    "disciplineId": "piano-musicianship",
+    "pillarId": "arts",
+    "title": "Music Theory & Harmony I",
+    "subtitle": "Intervals, key signatures, triads, and voice-leading fundamentals.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "Which key signature has three sharps (F#, C#, G#)?",
+        "options": ["D Major", "A Major", "E Major", "G Major"],
+        "answer": 1,
+        "explanation": "A Major (and its relative minor, F# minor) has three sharps: F#, C#, and G#."
+      },
+      {
+        "q": "What is the quality of the triad built on the 5th scale degree (V) in a major key?",
+        "options": ["Minor", "Diminished", "Major", "Augmented"],
+        "answer": 2,
+        "explanation": "The dominant triad (V) in a major key is always major and creates strong resolution back to I."
+      },
+      {
+        "q": "How many semitones make up a Perfect Fifth?",
+        "options": ["5", "6", "7", "8"],
+        "answer": 2,
+        "explanation": "A Perfect Fifth spans 7 semitones (for example, C up to G)."
+      },
+      {
+        "q": "In a standard authentic cadence (V → I), which note of the V chord strongly pulls upward by half-step to the tonic?",
+        "options": ["The root", "The leading tone (3rd of V)", "The fifth", "The subdominant"],
+        "answer": 1,
+        "explanation": "Scale degree 7 (the 3rd of the V chord) is the leading tone and resolves upward by a half step to scale degree 1."
+      }
+    ]
+  },
+  {
+    "id": "trial-electrical-safety-1",
+    "disciplineId": "home-electrical",
+    "pillarId": "craft",
+    "title": "Residential Electrical Safety & Circuits",
+    "subtitle": "North American residential wiring fundamentals, wire gauge, and GFCI protection.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "What minimum copper wire gauge is standard for a 20-amp residential branch circuit?",
+        "options": ["14 AWG", "12 AWG", "16 AWG", "18 AWG"],
+        "answer": 1,
+        "explanation": "20-amp circuits require at least 12 AWG copper conductors; 14 AWG is limited to 15-amp circuits."
+      },
+      {
+        "q": "On a standard US 120V duplex receptacle, which terminal screw receives the grounded (neutral) white conductor?",
+        "options": ["Brass screw", "Silver screw", "Green screw", "Either brass or silver"],
+        "answer": 1,
+        "explanation": "White neutral connects to the silver screw; hot (usually black/red) connects to brass; ground connects to green."
+      },
+      {
+        "q": "What does a GFCI (Ground Fault Circuit Interrupter) primarily detect?",
+        "options": [
+          "Total circuit current exceeding 20 amps",
+          "Tiny current imbalance between hot and neutral (e.g., current leaking through a person)",
+          "Low voltage drops on the utility line",
+          "High ambient temperature in the breaker box"
+        ],
+        "answer": 1,
+        "explanation": "A GFCI trips within milliseconds when returning neutral current differs from outgoing hot current by ~4–6 mA."
+      },
+      {
+        "q": "Before touching conductors inside a junction box after flipping a breaker off, what is the essential verification step?",
+        "options": [
+          "Flip the wall switch once",
+          "Test the circuit with a known-working voltage tester (live-dead-live check)",
+          "Check if the nearby lamp is off",
+          "Touch the neutral wire first"
+        ],
+        "answer": 1,
+        "explanation": "Always verify your tester on a known live source, confirm the target conductors are dead, and re-verify the tester."
+      }
+    ]
+  },
+  {
+    "id": "trial-climbing-safety-1",
+    "disciplineId": "rock-climbing",
+    "pillarId": "body",
+    "title": "Climbing Knots, Belaying & Anchors",
+    "subtitle": "Core ropework and redundancy principles for vertical safety.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "What is the standard tie-in knot used to attach a climbing rope directly to a harness?",
+        "options": ["Square knot", "Figure-eight follow-through", "Clove hitch", "Half hitch"],
+        "answer": 1,
+        "explanation": "The figure-eight follow-through is strong, easy to inspect visually, and standard for tying into a harness."
+      },
+      {
+        "q": "In the SERENE / ERNEST anchor mnemonic, what does the 'R' stand for?",
+        "options": ["Rigid", "Redundant", "Rapid", "Reversed"],
+        "answer": 1,
+        "explanation": "Redundancy ensures no single component failure causes the entire anchor system to fail."
+      },
+      {
+        "q": "What is the golden rule of the brake hand while belaying?",
+        "options": [
+          "Keep it above the device at all times",
+          "Never let go of the brake strand of the rope",
+          "Use two fingers to allow faster slack",
+          "Release briefly when clipping quickdraws"
+        ],
+        "answer": 1,
+        "explanation": "The brake hand must never leave the brake strand during belaying."
+      },
+      {
+        "q": "When clipping a quickdraw on a lead climb, what is 'back-clipping'?",
+        "options": [
+          "Clipping with your non-dominant hand",
+          "Threading the rope so the climber's end runs underneath/behind the carabiner gate instead of over the front",
+          "Skipping a bolt",
+          "Using two quickdraws on the same bolt"
+        ],
+        "answer": 1,
+        "explanation": "Back-clipping can cause the rope to unclip itself against the carabiner gate during a fall."
+      }
+    ]
+  }
+]

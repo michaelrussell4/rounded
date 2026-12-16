@@ -1,0 +1,65 @@
+[
+  {
+    "id": "body",
+    "name": "Body & Sport",
+    "shortName": "Body",
+    "motto": "Strength, endurance, agility, and physical discipline.",
+    "classicalRoot": "Gymnastike",
+    "accent": "#465C43",
+    "examples": ["Running", "Rock Climbing", "Fencing & HEMA", "Strength Training", "Swimming"]
+  },
+  {
+    "id": "letters",
+    "name": "Letters & Lore",
+    "shortName": "Letters",
+    "motto": "Language, scripture, history, philosophy, and the written word.",
+    "classicalRoot": "Trivium",
+    "accent": "#5A4B3C",
+    "examples": ["Theology", "Foreign Languages", "Classical Literature", "Rhetoric", "History"]
+  },
+  {
+    "id": "science",
+    "name": "Science & Strategy",
+    "shortName": "Science",
+    "motto": "Natural law, mathematics, computing, and structured reasoning.",
+    "classicalRoot": "Quadrivium",
+    "accent": "#3C4F59",
+    "examples": ["Chess", "Software & Systems", "Physics & Astronomy", "Mathematics", "Electronics"]
+  },
+  {
+    "id": "arts",
+    "name": "Arts & Music",
+    "shortName": "Arts",
+    "motto": "Harmony, visual craft, composition, and expressive mastery.",
+    "classicalRoot": "Mousike",
+    "accent": "#6E4B43",
+    "examples": ["Piano & Musicianship", "Drawing & Sketching", "Ear Training", "Photography", "Composition"]
+  },
+  {
+    "id": "craft",
+    "name": "Craft & Trades",
+    "shortName": "Craft",
+    "motto": "Building, wiring, repairing, and shaping the material world.",
+    "classicalRoot": "Ars Mechanica",
+    "accent": "#6B5B3E",
+    "examples": ["Woodworking", "Home Electrical & DIY", "Automotive", "Leatherwork", "Plumbing"]
+  },
+  {
+    "id": "field",
+    "name": "Field & Nature",
+    "shortName": "Field",
+    "motto": "Navigation, cultivation, campcraft, and stewardship of the wild.",
+    "classicalRoot": "Agricultura & Venatio",
+    "accent": "#3B5541",
+    "examples": ["Land Navigation", "Backpacking", "Kitchen Gardening", "Foraging", "Archery"]
+  },
+  {
+    "id": "hearth",
+    "name": "Hearth & Stewardship",
+    "shortName": "Hearth",
+    "motto": "Culinary craft, hospitality, household finance, and civic leadership.",
+    "classicalRoot": "Oikonomia",
+    "accent": "#7A5835",
+    "examples": ["Culinary Foundations", "Sourdough Baking", "Personal Finance", "Hospitality", "Public Speaking"]
+  }
+]

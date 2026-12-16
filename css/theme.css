@@ -1,0 +1,201 @@
+:root {
+  --bg-parchment: #f4efe6;
+  --bg-card: #fbf8f2;
+  --bg-inset: #ece5d8;
+  --green-primary: #3b4f3a;
+  --green-deep: #283727;
+  --green-soft: rgba(59, 79, 58, 0.11);
+  --brass: #a67f38;
+  --brass-light: #c8a258;
+  --brass-soft: rgba(166, 127, 56, 0.14);
+  --ink: #1e231e;
+  --ink-secondary: #4a5149;
+  --ink-muted: #6c7269;
+  --border: #d7cebe;
+  --border-strong: #bfb39d;
+  --danger: #8c3b32;
+  --shadow-sm: 0 1px 2px rgba(30, 35, 30, 0.05);
+  --shadow-md: 0 6px 20px rgba(30, 35, 30, 0.07);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-parchment);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(166, 127, 56, 0.07), transparent 40%),
+    linear-gradient(to right, rgba(59, 79, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 79, 58, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--green-primary);
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(40, 55, 39, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--brass);
+  color: #f4efe6;
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--brass-light);
+  border-radius: 50%;
+  color: var(--brass-light);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f8f4ec;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c8c1b1;
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #dfd8ca;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-btn.active {
+  background: rgba(200, 162, 88, 0.18);
+  border-color: var(--brass-light);
+  color: #fff8ea;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sync-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 88, 0.45);
+  color: #e6dcc7;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.sync-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Main Container */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+}
+
+.site-footer strong {
+  font-family: var(--font-serif);
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
