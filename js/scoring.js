@@ -67,6 +67,13 @@ window.RoundedScoring = (function () {
 
     const passedTrials = Object.values(state.trials || {}).filter((t) => t.passed).length;
 
+    let totalHours = 0;
+    Object.values(state.logs || {}).forEach((entries) => {
+      (entries || []).forEach((e) => {
+        totalHours += Number(e.hours) || 0;
+      });
+    });
+
     // Breadth Multiplier: rewards spreading growth across multiple Pillars (1.0x -> 1.6x)
     const breadthMultiplier = 1 + Math.max(0, activePillars - 1) * 0.1;
     const rawPoints = totalDone * 10 + passedTrials * 25;
@@ -110,6 +117,7 @@ window.RoundedScoring = (function () {
       pillarStats,
       activePillars,
       totalDone,
+      totalHours: Math.round(totalHours * 10) / 10,
       passedTrials,
       breadthMultiplier,
       roundedScore,

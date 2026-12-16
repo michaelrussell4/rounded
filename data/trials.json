@@ -1,5 +1,137 @@
 [
   {
+    "id": "trial-climbing-safety-1",
+    "disciplineId": "rock-climbing",
+    "pillarId": "body",
+    "title": "Climbing Knots, Belaying & Anchors",
+    "subtitle": "Core ropework and redundancy principles for vertical safety.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "What is the standard tie-in knot used to attach a climbing rope directly to a harness?",
+        "options": ["Square knot", "Figure-eight follow-through", "Clove hitch", "Half hitch"],
+        "answer": 1,
+        "explanation": "The figure-eight follow-through is strong, easy to inspect visually, and standard for tying into a harness."
+      },
+      {
+        "q": "In the SERENE / ERNEST anchor mnemonic, what does the 'R' stand for?",
+        "options": ["Rigid", "Redundant", "Rapid", "Reversed"],
+        "answer": 1,
+        "explanation": "Redundancy ensures no single component failure causes the entire anchor system to fail."
+      },
+      {
+        "q": "What is the golden rule of the brake hand while belaying?",
+        "options": [
+          "Keep it above the device at all times",
+          "Never let go of the brake strand of the rope",
+          "Use two fingers to allow faster slack",
+          "Release briefly when clipping quickdraws"
+        ],
+        "answer": 1,
+        "explanation": "The brake hand must never leave the brake strand during belaying."
+      },
+      {
+        "q": "When clipping a quickdraw on a lead climb, what is 'back-clipping'?",
+        "options": [
+          "Clipping with your non-dominant hand",
+          "Threading the rope so the climber's end runs underneath/behind the carabiner gate instead of over the front",
+          "Skipping a bolt",
+          "Using two quickdraws on the same bolt"
+        ],
+        "answer": 1,
+        "explanation": "Back-clipping can cause the rope to unclip itself against the carabiner gate during a fall."
+      }
+    ]
+  },
+  {
+    "id": "trial-rhetoric-1",
+    "disciplineId": "literature-rhetoric",
+    "pillarId": "letters",
+    "title": "Classical Rhetoric & Figures of Speech",
+    "subtitle": "Aristotle's modes of persuasion and enduring literary structure.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "Which Aristotelian mode of persuasion appeals to the speaker's character, credibility, and trustworthiness?",
+        "options": ["Pathos", "Logos", "Ethos", "Kairos"],
+        "answer": 2,
+        "explanation": "Ethos establishes credibility and moral character; Logos appeals to reason; Pathos appeals to emotion."
+      },
+      {
+        "q": "What rhetorical figure reverses the grammatical order of words in successive clauses (e.g., 'Ask not what your country can do for you...')?",
+        "options": ["Anaphora", "Chiasmus", "Synecdoche", "Litotes"],
+        "answer": 1,
+        "explanation": "Chiasmus (A-B-B-A structure) mirrors concepts in reverse order for memorable emphasis."
+      },
+      {
+        "q": "Repeating the same opening phrase across consecutive sentences ('We shall fight on the beaches, we shall fight on the landing grounds...') is called:",
+        "options": ["Anaphora", "Metonymy", "Zeugma", "Oxymoron"],
+        "answer": 0,
+        "explanation": "Anaphora repeats a word or phrase at the beginning of successive clauses to build cadence."
+      },
+      {
+        "q": "What does 'Kairos' refer to in classical rhetoric?",
+        "options": [
+          "Using overly ornate vocabulary",
+          "The opportune moment and fitting context for an argument",
+          "Summarizing opposing views",
+          "Closing a speech with a poem"
+        ],
+        "answer": 1,
+        "explanation": "Kairos is the timeliness and appropriateness of saying the right thing at the right moment."
+      }
+    ]
+  },
+  {
+    "id": "trial-chess-endgames-1",
+    "disciplineId": "chess-strategy",
+    "pillarId": "science",
+    "title": "Chess Endgames & Strategy I",
+    "subtitle": "King activity, opposition, rook endgames, and pawn structure.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "In a King + Pawn vs. King endgame, what is 'direct opposition'?",
+        "options": [
+          "Both kings sitting on opposite corners of the board",
+          "Two kings facing each other with exactly one square between them, where the player NOT to move holds the advantage",
+          "Pushing a pawn to the 7th rank without king support",
+          "Trading rooks on an open file"
+        ],
+        "answer": 1,
+        "explanation": "Direct opposition forces the opposing king to give way, allowing your king to advance and escort the pawn."
+      },
+      {
+        "q": "Where do rooks generally belong in rook-and-pawn endgames (Tarrasch's Rule)?",
+        "options": [
+          "In front of passed pawns",
+          "Behind passed pawns (whether yours or your opponent's)",
+          "Always on the first rank",
+          "Directly beside the enemy king"
+        ],
+        "answer": 1,
+        "explanation": "Rooks gain mobility behind your own passed pawn as it advances, and restrict an enemy passed pawn from behind."
+      },
+      {
+        "q": "Which famous rook endgame technique wins by 'building a bridge' with the rook on the 4th rank?",
+        "options": ["Philidor Position", "Lucena Position", "Smothered Mate", "Zugzwang Trap"],
+        "answer": 1,
+        "explanation": "The Lucena Position uses the 'building a bridge' maneuver to shield the advancing king from vertical checks."
+      },
+      {
+        "q": "What is 'Zugzwang'?",
+        "options": [
+          "A double attack with a knight",
+          "A situation where any legal move worsens a player's position",
+          "Castling on the queenside",
+          "Sacrificing a bishop for two pawns"
+        ],
+        "answer": 1,
+        "explanation": "In Zugzwang, the obligation to move is a disadvantage—if the player could pass, their position would hold."
+      }
+    ]
+  },
+  {
     "id": "trial-piano-theory-1",
     "disciplineId": "piano-musicianship",
     "pillarId": "arts",
@@ -78,46 +210,95 @@
     ]
   },
   {
-    "id": "trial-climbing-safety-1",
-    "disciplineId": "rock-climbing",
-    "pillarId": "body",
-    "title": "Climbing Knots, Belaying & Anchors",
-    "subtitle": "Core ropework and redundancy principles for vertical safety.",
+    "id": "trial-land-nav-1",
+    "disciplineId": "land-navigation",
+    "pillarId": "field",
+    "title": "Map, Compass & Land Navigation",
+    "subtitle": "Topographic contours, magnetic declination, and terrain features.",
     "passScore": 3,
     "questions": [
       {
-        "q": "What is the standard tie-in knot used to attach a climbing rope directly to a harness?",
-        "options": ["Square knot", "Figure-eight follow-through", "Clove hitch", "Half hitch"],
+        "q": "On a topographic map, what do contour lines packed very closely together indicate?",
+        "options": ["Flat meadow terrain", "Steep slope or cliff", "A lake or marsh", "Dense forest cover"],
         "answer": 1,
-        "explanation": "The figure-eight follow-through is strong, easy to inspect visually, and standard for tying into a harness."
+        "explanation": "Closely spaced contour lines represent rapid elevation change over a short horizontal distance."
       },
       {
-        "q": "In the SERENE / ERNEST anchor mnemonic, what does the 'R' stand for?",
-        "options": ["Rigid", "Redundant", "Rapid", "Reversed"],
-        "answer": 1,
-        "explanation": "Redundancy ensures no single component failure causes the entire anchor system to fail."
-      },
-      {
-        "q": "What is the golden rule of the brake hand while belaying?",
+        "q": "What is 'magnetic declination'?",
         "options": [
-          "Keep it above the device at all times",
-          "Never let go of the brake strand of the rope",
-          "Use two fingers to allow faster slack",
-          "Release briefly when clipping quickdraws"
+          "The tilt of a compass when held uphill",
+          "The angle difference between True North (map) and Magnetic North (compass needle)",
+          "The battery drain on a GPS unit in cold weather",
+          "The distance between two index contour lines"
         ],
         "answer": 1,
-        "explanation": "The brake hand must never leave the brake strand during belaying."
+        "explanation": "Accounting for local magnetic declination keeps map bearings aligned with real-world compass bearings."
       },
       {
-        "q": "When clipping a quickdraw on a lead climb, what is 'back-clipping'?",
+        "q": "On a topo map, V-shaped contour lines that point UPHILL typically indicate which terrain feature?",
+        "options": ["A ridge or spur", "A valley, draw, or stream", "A summit", "A saddle"],
+        "answer": 1,
+        "explanation": "Valleys and streams form V's pointing uphill; ridges/spurs form U's or V's pointing downhill."
+      },
+      {
+        "q": "What is a 'handrail' in land navigation?",
         "options": [
-          "Clipping with your non-dominant hand",
-          "Threading the rope so the climber's end runs underneath/behind the carabiner gate instead of over the front",
-          "Skipping a bolt",
-          "Using two quickdraws on the same bolt"
+          "A wooden bridge across a river",
+          "A linear terrain feature (trail, stream, ridge) you follow to simplify navigation",
+          "A rope tied between trees at camp",
+          "The lanyard on a baseplate compass"
         ],
         "answer": 1,
-        "explanation": "Back-clipping can cause the rope to unclip itself against the carabiner gate during a fall."
+        "explanation": "Following a natural or man-made handrail reduces navigation error compared to holding a pure compass bearing."
+      }
+    ]
+  },
+  {
+    "id": "trial-culinary-1",
+    "disciplineId": "culinary-foundations",
+    "pillarId": "hearth",
+    "title": "Culinary Heat, Seasoning & Safety",
+    "subtitle": "Maillard reaction, safe temperatures, and foundational kitchen technique.",
+    "passScore": 3,
+    "questions": [
+      {
+        "q": "Why should you pat a steak or chicken thigh thoroughly dry before searing in a hot pan?",
+        "options": [
+          "To remove all flavor from the surface",
+          "Because surface moisture turns to steam at 212°F and delays the Maillard browning reaction",
+          "To prevent the pan from getting hot",
+          "To make the meat cook faster on the inside"
+        ],
+        "answer": 1,
+        "explanation": "Surface water must evaporate before the exterior can exceed 280–300°F where Maillard browning occurs."
+      },
+      {
+        "q": "What is the standard safe internal temperature for cooking poultry (chicken/turkey)?",
+        "options": ["135°F (57°C)", "145°F (63°C)", "165°F (74°C)", "185°F (85°C)"],
+        "answer": 2,
+        "explanation": "165°F (74°C) provides instantaneous pasteurization for poultry."
+      },
+      {
+        "q": "What is the classic ratio of vegetables in French mirepoix?",
+        "options": [
+          "Equal parts onion, garlic, and tomato",
+          "2 parts onion, 1 part carrot, 1 part celery",
+          "2 parts celery, 1 part onion, 1 part bell pepper",
+          "3 parts carrot, 1 part onion, 1 part leek"
+        ],
+        "answer": 1,
+        "explanation": "Traditional mirepoix is 50% onion, 25% carrot, and 25% celery by weight."
+      },
+      {
+        "q": "What does 'deglazing' a pan accomplish after searing meat or vegetables?",
+        "options": [
+          "Cooling the pan rapidly with cold oil",
+          "Dissolving flavorful browned bits (fond) with liquid to form the base of a pan sauce",
+          "Scraping off non-stick coating",
+          "Removing excess salt from a dish"
+        ],
+        "answer": 1,
+        "explanation": "Adding wine, stock, or water lifts the caramelized fond off the pan into a rich sauce."
       }
     ]
   }

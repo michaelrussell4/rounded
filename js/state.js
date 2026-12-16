@@ -62,6 +62,10 @@ window.RoundedState = (function () {
       benchmarks: {},
       // { [trialId]: { passed: true, score: 4, total: 4, date: "YYYY-MM-DD" } }
       trials: {},
+      // { [disciplineId]: { owned: { [itemLabel]: true }, custom: [string] } }
+      kit: {},
+      // { [disciplineId]: [{ id, date, hours, note }] }
+      logs: {},
       // Community & personal uncanonized pursuits
       workshop: JSON.parse(JSON.stringify(DEFAULT_WORKSHOP)),
       // { [workshopId]: { [milestoneIndex]: true } }

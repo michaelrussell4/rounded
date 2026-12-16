@@ -1,15 +1,55 @@
 /**
- * Rounded — Main Application Controller
- * Local-first SPA with Compass/Profile, The Canon, Community Workshop,
- * Knowledge Trials, and Breadth-Weighted Leaderboards.
+ * Rounded — Main Application Controller (Phase 1 Complete)
+ * Local-first SPA with 7-Point Compass, The Canon (Benchmarks + Kit/Armory + Practice Log),
+ * Commonplace Showcase, Community Workshop, Knowledge Trials, and Overall + Per-Pillar Leaderboards.
  */
 (function () {
   const SAMPLE_LEADERBOARD = [
-    { name: "Arthur V.", pillars: 7, feats: 38, trials: 3, score: 728, topPillar: "Craft & Trades" },
-    { name: "Miriam S.", pillars: 6, feats: 34, trials: 2, score: 585, topPillar: "Arts & Music" },
-    { name: "Thomas H.", pillars: 6, feats: 29, trials: 2, score: 510, topPillar: "Body & Sport" },
-    { name: "Clara M.", pillars: 5, feats: 25, trials: 1, score: 385, topPillar: "Letters & Lore" },
-    { name: "Jonah R.", pillars: 4, feats: 19, trials: 1, score: 280, topPillar: "Field & Nature" }
+    {
+      name: "Arthur V.",
+      pillars: 7,
+      feats: 38,
+      trials: 3,
+      score: 728,
+      topPillar: "Craft & Trades",
+      pillarFeats: { body: 5, letters: 4, science: 5, arts: 4, craft: 10, field: 5, hearth: 5 }
+    },
+    {
+      name: "Miriam S.",
+      pillars: 6,
+      feats: 34,
+      trials: 2,
+      score: 585,
+      topPillar: "Arts & Music",
+      pillarFeats: { body: 4, letters: 6, science: 4, arts: 11, craft: 0, field: 4, hearth: 5 }
+    },
+    {
+      name: "Thomas H.",
+      pillars: 6,
+      feats: 29,
+      trials: 2,
+      score: 510,
+      topPillar: "Body & Sport",
+      pillarFeats: { body: 11, letters: 3, science: 4, arts: 0, craft: 4, field: 4, hearth: 3 }
+    },
+    {
+      name: "Clara M.",
+      pillars: 5,
+      feats: 25,
+      trials: 1,
+      score: 385,
+      topPillar: "Letters & Lore",
+      pillarFeats: { body: 2, letters: 9, science: 3, arts: 6, craft: 0, field: 0, hearth: 5 }
+    },
+    {
+      name: "Jonah R.",
+      pillars: 4,
+      feats: 19,
+      trials: 1,
+      score: 280,
+      topPillar: "Field & Nature",
+      pillarFeats: { body: 4, letters: 0, science: 2, arts: 0, craft: 4, field: 9, hearth: 0 }
+    }
   ];
 
   let pillars = [];
@@ -19,7 +59,9 @@
 
   let currentView = "compass";
   let selectedPillarFilter = "all";
+  let selectedLeaderboardFilter = "all";
   let openDisciplineId = null;
+  let disciplineModalTab = "benchmarks"; // benchmarks | kit | log
   let activeTrialId = null;
   let trialAnswers = {};
   let trialSubmitted = false;
@@ -34,12 +76,26 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isImageUrl(url = "") {
+    return /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(url.trim());
+  }
+
   function pillarById(id) {
     return pillars.find((p) => p.id === id) || { name: id, shortName: id };
   }
 
   function persist() {
     RoundedState.save(state);
+  }
+
+  function showToast(msg) {
+    const existing = $(".toast");
+    if (existing) existing.remove();
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
   }
 
   async function init() {
@@ -80,6 +136,32 @@
     });
   }
 
+  function getDisciplineHours(discId) {
+    const entries = state.logs?.[discId] || [];
+    const sum = entries.reduce((acc, e) => acc + (Number(e.hours) || 0), 0);
+    return Math.round(sum * 10) / 10;
+  }
+
+  function getShowcaseEntries() {
+    const list = [];
+    canon.forEach((disc) => {
+      disc.tiers.forEach((tier) => {
+        tier.benchmarks.forEach((b) => {
+          const entry = state.benchmarks[b.id];
+          if (entry?.done && (entry.note || entry.proofUrl)) {
+            list.push({
+              discipline: disc,
+              rank: tier.rank,
+              benchmark: b,
+              entry
+            });
+          }
+        });
+      });
+    });
+    return list.sort((a, b) => (b.entry.date || "").localeCompare(a.entry.date || ""));
+  }
+
   function render() {
     updateNavHighlight();
     const root = $("#appRoot");
@@ -94,6 +176,7 @@
   function renderCompassView(root) {
     const metrics = RoundedScoring.computeProfileMetrics(pillars, canon, state);
     const adoptedWorkshop = state.workshop.filter((w) => w.adopted);
+    const showcase = getShowcaseEntries();
 
     root.innerHTML = `
       <section class="dashboard-hero">
@@ -101,6 +184,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
             <div>
               <span class="pill pill-verified">Personal Ledger</span>
+              <span class="pill pill-rank" style="margin-left:0.3rem;">${metrics.breadthMultiplier.toFixed(1)}x Breadth</span>
               <h1 class="section-title" style="margin-top:0.4rem;">${escapeHtml(state.profile.name)}</h1>
               <p class="section-subtitle">${escapeHtml(state.profile.motto)}</p>
             </div>
@@ -117,8 +201,8 @@
               <div class="stat-value">${metrics.activePillars} / 7</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Breadth Bonus</div>
-              <div class="stat-value">${metrics.breadthMultiplier.toFixed(1)}x</div>
+              <div class="stat-label">Practice Logged</div>
+              <div class="stat-value">${metrics.totalHours}h</div>
             </div>
           </div>
 
@@ -139,6 +223,7 @@
 
           <div style="margin-top:1.25rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" id="goCanonBtn">Explore The Canon</button>
+            <button class="btn btn-brass btn-sm" id="copyShareBtn">Copy Share Summary</button>
             <button class="btn btn-sm" id="exportLedgerBtn">Export JSON</button>
             <label class="btn btn-sm" style="cursor:pointer;">
               Import JSON
@@ -151,7 +236,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <h2 style="font-size:1.35rem;">The Seven Arts Compass</h2>
-              <p class="section-subtitle">Breadth &amp; depth across all seven classical pillars</p>
+              <p class="section-subtitle">Seven letters of Rounded · Seven classical pillars of craft</p>
             </div>
             <span class="pill mono">${metrics.totalDone} feats</span>
           </div>
@@ -165,7 +250,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Active Canon Disciplines</h2>
-            <p class="section-subtitle">Click any discipline to check off benchmarks or add proof notes &amp; photos.</p>
+            <p class="section-subtitle">Click any discipline to check off feats, track your Kit/Armory, or log practice hours.</p>
           </div>
         </div>
         ${
@@ -181,6 +266,47 @@
               </div>`
         }
       </section>
+
+      ${
+        showcase.length > 0
+          ? `<section style="margin-bottom:1.5rem;">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Commonplace &amp; Proof Showcase</h2>
+                  <p class="section-subtitle">Completed feats with reflections, metrics, or photo proof.</p>
+                </div>
+              </div>
+              <div class="grid-3">
+                ${showcase
+                  .map(
+                    ({ discipline, rank, benchmark, entry }) => `
+                  <div class="card showcase-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="pill">${escapeHtml(discipline.name)}</span>
+                      <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">${escapeHtml(entry.date || "")}</span>
+                    </div>
+                    ${
+                      entry.proofUrl && isImageUrl(entry.proofUrl)
+                        ? `<img class="showcase-img" src="${escapeHtml(entry.proofUrl)}" alt="${escapeHtml(benchmark.label)}" loading="lazy" />`
+                        : ""
+                    }
+                    <strong style="font-size:0.92rem;">${escapeHtml(benchmark.label)}</strong>
+                    ${entry.note ? `<div class="proof-note">${escapeHtml(entry.note)}</div>` : ""}
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:0.25rem;">
+                      <span class="pill pill-rank">${rank}</span>
+                      ${
+                        entry.proofUrl
+                          ? `<a href="${escapeHtml(entry.proofUrl)}" target="_blank" rel="noopener" style="font-size:0.8rem;">Open Proof ↗</a>`
+                          : ""
+                      }
+                    </div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </section>`
+          : ""
+      }
 
       ${
         adoptedWorkshop.length > 0
@@ -228,11 +354,15 @@
       currentView = "canon";
       render();
     });
+    $("#copyShareBtn")?.addEventListener("click", () => copyShareSummary(metrics));
     $("#exportLedgerBtn")?.addEventListener("click", () => RoundedState.exportJson(state));
     $("#importLedgerInput")?.addEventListener("change", handleImportJson);
 
     root.querySelectorAll("[data-open-disc]").forEach((el) => {
-      el.addEventListener("click", () => openDisciplineModal(el.dataset.openDisc));
+      el.addEventListener("click", () => {
+        disciplineModalTab = "benchmarks";
+        openDisciplineModal(el.dataset.openDisc);
+      });
     });
 
     root.querySelectorAll("[data-ws-id]").forEach((cb) => {
@@ -246,16 +376,37 @@
     });
   }
 
+  function copyShareSummary(metrics) {
+    const lines = [
+      `R·O·U·N·D·E·D — ${state.profile.name}`,
+      `"${state.profile.motto}"`,
+      `Rounded Score: ${metrics.roundedScore} | Active Pillars: ${metrics.activePillars}/7 (${metrics.breadthMultiplier.toFixed(1)}x) | Practice: ${metrics.totalHours}h`,
+      "",
+      "The Seven Arts:"
+    ];
+    pillars.forEach((p) => {
+      const pct = Math.round(metrics.pillarScores[p.id] || 0);
+      lines.push(`• ${p.name}: ${pct}%`);
+    });
+    const text = lines.join("\n");
+    navigator.clipboard?.writeText(text).then(
+      () => showToast("Copied Seven Arts summary to clipboard!"),
+      () => prompt("Copy your Rounded summary:", text)
+    );
+  }
+
   /* ===================== 2. THE CANON ===================== */
   function renderDisciplineCardHtml(disc, progress) {
     const pillar = pillarById(disc.pillarId);
     const passedTrial = trials.some((t) => t.disciplineId === disc.id && state.trials[t.id]?.passed);
+    const hrs = getDisciplineHours(disc.id);
     return `
       <div class="card discipline-card" data-open-disc="${disc.id}">
         <div class="discipline-top">
-          <div>
+          <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
             <span class="pill">${escapeHtml(pillar.shortName)}</span>
             ${passedTrial ? `<span class="pill pill-verified">✓ Theory</span>` : ""}
+            ${hrs > 0 ? `<span class="pill mono">${hrs}h</span>` : ""}
           </div>
           <span class="pill pill-rank">${progress.rank}</span>
         </div>
@@ -284,7 +435,7 @@
       <div class="section-header">
         <div>
           <h1 class="section-title">The Official Canon</h1>
-          <p class="section-subtitle">Curated disciplines across the Seven Arts. Official feats count toward your Compass &amp; Ranked Leaderboards.</p>
+          <p class="section-subtitle">${canon.length} curated disciplines across the Seven Arts. Official feats count toward your Compass &amp; Ranked Leaderboards.</p>
         </div>
       </div>
 
@@ -315,7 +466,10 @@
     });
 
     root.querySelectorAll("[data-open-disc]").forEach((el) => {
-      el.addEventListener("click", () => openDisciplineModal(el.dataset.openDisc));
+      el.addEventListener("click", () => {
+        disciplineModalTab = "benchmarks";
+        openDisciplineModal(el.dataset.openDisc);
+      });
     });
   }
 
@@ -406,7 +560,7 @@
       <div class="section-header">
         <div>
           <h1 class="section-title">Knowledge Trials</h1>
-          <p class="section-subtitle">Optional guild examinations that verify theory, safety, and foundational understanding (+25 pts &amp; Verified Theory Crest).</p>
+          <p class="section-subtitle">Optional guild examinations across all 7 Pillars — verify theory, safety, and foundational mastery (+25 pts &amp; Verified Theory Crest).</p>
         </div>
       </div>
 
@@ -554,6 +708,11 @@
   /* ===================== 5. LEADERBOARDS ===================== */
   function renderLeaderboardsView(root) {
     const metrics = RoundedScoring.computeProfileMetrics(pillars, canon, state);
+    const myPillarFeats = {};
+    pillars.forEach((p) => {
+      myPillarFeats[p.id] = metrics.pillarStats[p.id]?.doneBenchmarks || 0;
+    });
+
     const topPillarEntry = Object.entries(metrics.pillarScores).sort((a, b) => b[1] - a[1])[0];
     const myRow = {
       name: `${state.profile.name} (You)`,
@@ -562,18 +721,39 @@
       trials: metrics.passedTrials,
       score: metrics.roundedScore,
       topPillar: topPillarEntry && topPillarEntry[1] > 0 ? pillarById(topPillarEntry[0]).name : "—",
+      pillarFeats: myPillarFeats,
       isMe: true
     };
 
-    const rows = [...SAMPLE_LEADERBOARD, myRow].sort((a, b) => b.score - a.score);
+    const isAll = selectedLeaderboardFilter === "all";
+    const rows = [...SAMPLE_LEADERBOARD, myRow].sort((a, b) => {
+      if (isAll) return b.score - a.score;
+      return (b.pillarFeats[selectedLeaderboardFilter] || 0) - (a.pillarFeats[selectedLeaderboardFilter] || 0);
+    });
 
     root.innerHTML = `
       <div class="section-header">
         <div>
-          <h1 class="section-title">All-Rounder Leaderboard</h1>
-          <p class="section-subtitle">Rewards breadth across the Seven Arts alongside depth. Preview seeded locally until Google Apps Script sync is connected.</p>
+          <h1 class="section-title">${isAll ? "All-Rounder Leaderboard" : `${escapeHtml(pillarById(selectedLeaderboardFilter).name)} Standings`}</h1>
+          <p class="section-subtitle">${
+            isAll
+              ? "Rewards breadth across all 7 Pillars alongside depth. Seeded locally until Phase 2 Apps Script sync is connected."
+              : "Per-pillar standings ranked by completed Canon feats in this domain."
+          }</p>
         </div>
-        <span class="pill pill-rank">Formula: (Feats×10 + Trials×25) × Breadth Bonus</span>
+        <span class="pill pill-rank">${isAll ? "Formula: (Feats×10 + Trials×25) × Breadth" : "Domain Specialist View"}</span>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-chip ${isAll ? "active" : ""}" data-lb-filter="all">All-Rounder (Overall)</button>
+        ${pillars
+          .map(
+            (p) => `
+          <button class="filter-chip ${selectedLeaderboardFilter === p.id ? "active" : ""}" data-lb-filter="${p.id}">
+            ${escapeHtml(p.shortName)}
+          </button>`
+          )
+          .join("")}
       </div>
 
       <div class="card" style="overflow-x:auto;">
@@ -582,11 +762,11 @@
             <tr>
               <th>#</th>
               <th>Member</th>
-              <th>Active Pillars</th>
-              <th>Canon Feats</th>
-              <th>Trials</th>
-              <th>Strongest Pillar</th>
-              <th>Rounded Score</th>
+              ${
+                isAll
+                  ? `<th>Active Pillars</th><th>Canon Feats</th><th>Trials</th><th>Strongest Pillar</th><th>Rounded Score</th>`
+                  : `<th>${escapeHtml(pillarById(selectedLeaderboardFilter).shortName)} Feats</th><th>Active Pillars</th><th>Overall Score</th>`
+              }
             </tr>
           </thead>
           <tbody>
@@ -596,11 +776,17 @@
               <tr class="${r.isMe ? "highlight-me" : ""}">
                 <td class="mono">${idx + 1}</td>
                 <td>${escapeHtml(r.name)}</td>
-                <td class="mono">${r.pillars} / 7</td>
-                <td class="mono">${r.feats}</td>
-                <td class="mono">${r.trials}</td>
-                <td>${escapeHtml(r.topPillar)}</td>
-                <td class="mono"><strong>${r.score}</strong></td>
+                ${
+                  isAll
+                    ? `<td class="mono">${r.pillars} / 7</td>
+                       <td class="mono">${r.feats}</td>
+                       <td class="mono">${r.trials}</td>
+                       <td>${escapeHtml(r.topPillar)}</td>
+                       <td class="mono"><strong>${r.score}</strong></td>`
+                    : `<td class="mono"><strong>${r.pillarFeats[selectedLeaderboardFilter] || 0}</strong></td>
+                       <td class="mono">${r.pillars} / 7</td>
+                       <td class="mono">${r.score}</td>`
+                }
               </tr>`
               )
               .join("")}
@@ -608,6 +794,13 @@
         </table>
       </div>
     `;
+
+    root.querySelectorAll("[data-lb-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedLeaderboardFilter = btn.dataset.lbFilter;
+        render();
+      });
+    });
   }
 
   /* ===================== MODALS ===================== */
@@ -632,9 +825,129 @@
     if (!disc) return;
     const prog = RoundedScoring.getDisciplineProgress(disc, state.benchmarks);
     const relatedTrial = trials.find((t) => t.disciplineId === disc.id);
+    const hrs = getDisciplineHours(disc.id);
+
+    const kitState = state.kit?.[disc.id] || { owned: {}, custom: [] };
+    const allKitItems = [...(disc.kit || []), ...(kitState.custom || [])];
+    const ownedCount = allKitItems.filter((item) => kitState.owned?.[item]).length;
+    const logEntries = state.logs?.[disc.id] || [];
+
+    let bodyHtml = "";
+    if (disciplineModalTab === "benchmarks") {
+      bodyHtml = `
+        ${
+          relatedTrial
+            ? `<div class="stat-box" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                <div><strong>Optional Knowledge Trial:</strong> ${escapeHtml(relatedTrial.title)}</div>
+                <button class="btn btn-brass btn-sm" id="jumpTrialBtn">
+                  ${state.trials[relatedTrial.id]?.passed ? "✓ Passed" : "Take Trial"}
+                </button>
+              </div>`
+            : ""
+        }
+        ${disc.tiers
+          .map(
+            (tier) => `
+          <div class="tier-block">
+            <div class="tier-header">
+              <strong class="serif" style="font-size:1.05rem;">${tier.rank}</strong>
+              <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">
+                ${tier.benchmarks.filter((b) => state.benchmarks[b.id]?.done).length}/${tier.benchmarks.length}
+              </span>
+            </div>
+            <ul class="tier-list">
+              ${tier.benchmarks
+                .map((b) => {
+                  const entry = state.benchmarks[b.id] || {};
+                  return `
+                  <li class="benchmark-row">
+                    <input type="checkbox" data-bm-toggle="${b.id}" ${entry.done ? "checked" : ""} />
+                    <div class="benchmark-main">
+                      <div class="${entry.done ? "benchmark-done" : ""}">${escapeHtml(b.label)}</div>
+                      ${
+                        entry.note || entry.proofUrl
+                          ? `<div class="proof-note">
+                              ${entry.date ? `<span class="mono">[${escapeHtml(entry.date)}]</span> ` : ""}
+                              ${escapeHtml(entry.note || "")}
+                              ${entry.proofUrl ? ` · <a href="${escapeHtml(entry.proofUrl)}" target="_blank" rel="noopener">View Proof ↗</a>` : ""}
+                            </div>`
+                          : ""
+                      }
+                    </div>
+                    <button class="btn btn-sm" data-bm-proof="${b.id}">${entry.note || entry.proofUrl ? "Edit Proof" : "+ Proof"}</button>
+                  </li>`;
+                })
+                .join("")}
+            </ul>
+          </div>`
+          )
+          .join("")}
+      `;
+    } else if (disciplineModalTab === "kit") {
+      bodyHtml = `
+        <p class="section-subtitle" style="margin-bottom:0.85rem;">Track essential tools, books, and gear acquired for ${escapeHtml(disc.name)}.</p>
+        <div class="tier-block">
+          <ul class="tier-list">
+            ${allKitItems
+              .map((item) => {
+                const owned = !!kitState.owned?.[item];
+                return `
+                <li class="benchmark-row">
+                  <input type="checkbox" data-kit-item="${escapeHtml(item)}" ${owned ? "checked" : ""} />
+                  <div class="benchmark-main ${owned ? "benchmark-done" : ""}">${escapeHtml(item)}</div>
+                </li>`;
+              })
+              .join("")}
+          </ul>
+        </div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+          <input class="input" id="newKitInput" placeholder="Add custom gear or book..." style="flex:1;" />
+          <button class="btn btn-primary btn-sm" id="addKitBtn">+ Add Item</button>
+        </div>
+      `;
+    } else if (disciplineModalTab === "log") {
+      bodyHtml = `
+        <div class="stat-box" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;">
+          <span>Total logged in <strong>${escapeHtml(disc.name)}</strong></span>
+          <span class="mono" style="font-size:1.1rem;font-weight:600;color:var(--green-deep);">${hrs} hrs (${logEntries.length} sessions)</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:0.6rem;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="logDate">Date</label>
+            <input class="input" type="date" id="logDate" value="${new Date().toISOString().slice(0, 10)}" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="logHours">Hours</label>
+            <input class="input" type="number" step="0.25" min="0.25" id="logHours" value="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="logNote">Session Note</label>
+          <input class="input" id="logNote" placeholder="What did you practice, build, or study?" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="addLogBtn" style="margin-bottom:1rem;">+ Log Session</button>
+
+        ${
+          logEntries.length === 0
+            ? `<p class="section-subtitle">No practice sessions logged yet.</p>`
+            : logEntries
+                .map(
+                  (e) => `
+                <div class="log-entry">
+                  <div>
+                    <div class="mono" style="font-size:0.76rem;color:var(--ink-muted);">${escapeHtml(e.date)} · <strong>${e.hours}h</strong></div>
+                    <div style="font-size:0.88rem;margin-top:0.15rem;">${escapeHtml(e.note || "Practice session")}</div>
+                  </div>
+                  <button class="btn btn-sm" data-del-log="${e.id}" title="Remove entry">×</button>
+                </div>`
+                )
+                .join("")
+        }
+      `;
+    }
 
     showModal(`
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.8rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.75rem;">
         <div>
           <span class="pill">${escapeHtml(pillarById(disc.pillarId).name)}</span>
           <span class="pill pill-rank" style="margin-left:0.3rem;">${prog.rank}</span>
@@ -644,59 +957,24 @@
         <button class="btn btn-sm" id="closeModalBtn">Close</button>
       </div>
 
-      ${
-        relatedTrial
-          ? `<div class="stat-box" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-              <div>
-                <strong>Optional Knowledge Trial:</strong> ${escapeHtml(relatedTrial.title)}
-              </div>
-              <button class="btn btn-brass btn-sm" id="jumpTrialBtn">
-                ${state.trials[relatedTrial.id]?.passed ? "✓ Passed" : "Take Trial"}
-              </button>
-            </div>`
-          : ""
-      }
+      <div class="modal-tabs">
+        <button class="modal-tab ${disciplineModalTab === "benchmarks" ? "active" : ""}" data-disc-tab="benchmarks">Benchmarks (${prog.completed}/${prog.total})</button>
+        <button class="modal-tab ${disciplineModalTab === "kit" ? "active" : ""}" data-disc-tab="kit">Kit &amp; Armory (${ownedCount}/${allKitItems.length})</button>
+        <button class="modal-tab ${disciplineModalTab === "log" ? "active" : ""}" data-disc-tab="log">Practice Log (${hrs}h)</button>
+      </div>
 
-      ${disc.tiers
-        .map(
-          (tier) => `
-        <div class="tier-block">
-          <div class="tier-header">
-            <strong class="serif" style="font-size:1.05rem;">${tier.rank}</strong>
-            <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">
-              ${tier.benchmarks.filter((b) => state.benchmarks[b.id]?.done).length}/${tier.benchmarks.length}
-            </span>
-          </div>
-          <ul class="tier-list">
-            ${tier.benchmarks
-              .map((b) => {
-                const entry = state.benchmarks[b.id] || {};
-                return `
-                <li class="benchmark-row">
-                  <input type="checkbox" data-bm-toggle="${b.id}" ${entry.done ? "checked" : ""} />
-                  <div class="benchmark-main">
-                    <div class="${entry.done ? "benchmark-done" : ""}">${escapeHtml(b.label)}</div>
-                    ${
-                      entry.note || entry.proofUrl
-                        ? `<div class="proof-note">
-                            ${entry.date ? `<span class="mono">[${escapeHtml(entry.date)}]</span> ` : ""}
-                            ${escapeHtml(entry.note || "")}
-                            ${entry.proofUrl ? ` · <a href="${escapeHtml(entry.proofUrl)}" target="_blank" rel="noopener">View Proof ↗</a>` : ""}
-                          </div>`
-                        : ""
-                    }
-                  </div>
-                  <button class="btn btn-sm" data-bm-proof="${b.id}">${entry.note || entry.proofUrl ? "Edit Proof" : "+ Proof"}</button>
-                </li>`;
-              })
-              .join("")}
-          </ul>
-        </div>`
-        )
-        .join("")}
+      ${bodyHtml}
     `);
 
     $("#closeModalBtn").addEventListener("click", closeModal);
+
+    document.querySelectorAll("[data-disc-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        disciplineModalTab = btn.dataset.discTab;
+        openDisciplineModal(discId);
+      });
+    });
+
     $("#jumpTrialBtn")?.addEventListener("click", () => {
       closeModal();
       currentView = "trials";
@@ -736,6 +1014,55 @@
           note: note.trim(),
           proofUrl: proofUrl.trim()
         };
+        persist();
+        render();
+        openDisciplineModal(discId);
+      });
+    });
+
+    document.querySelectorAll("[data-kit-item]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (!state.kit) state.kit = {};
+        if (!state.kit[discId]) state.kit[discId] = { owned: {}, custom: [] };
+        state.kit[discId].owned[cb.dataset.kitItem] = cb.checked;
+        persist();
+        openDisciplineModal(discId);
+      });
+    });
+
+    $("#addKitBtn")?.addEventListener("click", () => {
+      const val = $("#newKitInput").value.trim();
+      if (!val) return;
+      if (!state.kit) state.kit = {};
+      if (!state.kit[discId]) state.kit[discId] = { owned: {}, custom: [] };
+      if (!state.kit[discId].custom.includes(val)) {
+        state.kit[discId].custom.push(val);
+        state.kit[discId].owned[val] = true;
+      }
+      persist();
+      openDisciplineModal(discId);
+    });
+
+    $("#addLogBtn")?.addEventListener("click", () => {
+      const hours = Number($("#logHours").value);
+      if (!hours || hours <= 0) return;
+      if (!state.logs) state.logs = {};
+      if (!state.logs[discId]) state.logs[discId] = [];
+      state.logs[discId].unshift({
+        id: "log-" + Date.now(),
+        date: $("#logDate").value || new Date().toISOString().slice(0, 10),
+        hours,
+        note: $("#logNote").value.trim()
+      });
+      persist();
+      render();
+      openDisciplineModal(discId);
+    });
+
+    document.querySelectorAll("[data-del-log]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.delLog;
+        state.logs[discId] = (state.logs[discId] || []).filter((e) => e.id !== id);
         persist();
         render();
         openDisciplineModal(discId);
@@ -865,6 +1192,7 @@
         state = Object.assign(RoundedState.createDefaultState(), imported);
         persist();
         render();
+        showToast("Imported ledger successfully!");
       } catch {
         alert("Could not parse ledger JSON file.");
       }
