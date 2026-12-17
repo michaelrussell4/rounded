@@ -1,0 +1,666 @@
+{
+  "pillars": [
+    {
+      "pillarId": "body",
+      "intro": "Gauge your aerobic engine, functional strength, mobility, and physical composure across sport and discipline.",
+      "suggestions": {
+        "low": [
+          "Build a repeatable 3×/week baseline: brisk 30-minute walks/jogs plus pushups, squats, and dead hangs.",
+          "Pick one concrete 8-week benchmark—like running a continuous 5K without walking or climbing your first 5.9 route.",
+          "Establish a 10-minute morning mobility routine to restore hip, shoulder, and ankle range."
+        ],
+        "mid": [
+          "Push into a structured milestone: a sub-24:00 5K, a 10K race, or earning a gym lead-climbing belay card.",
+          "Cross-train a new physical modality (e.g., swimming, fencing/HEMA, or martial arts) to build coordination beyond raw conditioning.",
+          "Track one measurable benchmark quarterly—pace, pull-up count, or climbing grade—to keep momentum objective."
+        ],
+        "high": [
+          "Aim for a signature endurance or technical feat: Half/Full Marathon, outdoor multi-pitch climb, or sanctioned martial arts bout.",
+          "Focus on longevity, recovery, and injury-proofing so your physical capacity endures for decades.",
+          "Coach or pace a friend toward their first 5K or belay check."
+        ]
+      },
+      "questions": [
+        {
+          "id": "body-1",
+          "type": "scale",
+          "prompt": "Aerobic & Running Endurance — What best reflects your current conditioning?",
+          "options": [
+            { "label": "I rarely do sustained cardio and get winded quickly", "score": 0 },
+            { "label": "I can jog/cycle/swim for 15–20 minutes continuously", "score": 1 },
+            { "label": "I can comfortably run a continuous 5K (or equivalent 30–40 min effort)", "score": 2 },
+            { "label": "I regularly run 10K+ distances or a sub-22 min 5K", "score": 3 },
+            { "label": "I have completed Half/Full Marathons or maintain high-level endurance year-round", "score": 4 }
+          ]
+        },
+        {
+          "id": "body-2",
+          "type": "scale",
+          "prompt": "Functional Strength — How capable are you with bodyweight or resistance training?",
+          "options": [
+            { "label": "I don't currently do strength or resistance training", "score": 0 },
+            { "label": "I do occasional bodyweight exercises or light gym sessions", "score": 1 },
+            { "label": "I train strength consistently and can handle solid pushups, rows, and squats", "score": 2 },
+            { "label": "I can do 8+ strict pull-ups or lift well above bodyweight on major compound lifts", "score": 3 },
+            { "label": "I maintain balanced, advanced strength across pushing, pulling, and lower body", "score": 4 }
+          ]
+        },
+        {
+          "id": "body-3",
+          "type": "scale",
+          "prompt": "Skill-Based Sport or Martial Discipline — Have you trained a technical physical art (climbing, fencing, martial arts, swimming, tennis, etc.)?",
+          "options": [
+            { "label": "No formal training in any technical physical sport", "score": 0 },
+            { "label": "Tried a few casual sessions or beginner classes", "score": 1 },
+            { "label": "Practiced one technical sport enough to hold my own recreationally", "score": 2 },
+            { "label": "Trained seriously in one discipline (leagues, belts, outdoor climbs, or tournaments)", "score": 3 },
+            { "label": "Competent across multiple technical sports or hold instructor/advanced rank", "score": 4 }
+          ]
+        },
+        {
+          "id": "body-4",
+          "type": "scale",
+          "prompt": "Mobility, Balance & Physical Resilience — How well does your body move day to day?",
+          "options": [
+            { "label": "Frequently stiff, sore, or limited in basic range of motion", "score": 0 },
+            { "label": "Basic everyday movement is fine, but flexibility is limited", "score": 1 },
+            { "label": "Generally mobile and active with occasional stretching", "score": 2 },
+            { "label": "Deliberately maintain full-body mobility, core stability, and balance", "score": 3 },
+            { "label": "High athleticism, agile movement, and strong injury-prevention habits", "score": 4 }
+          ]
+        },
+        {
+          "id": "body-5",
+          "type": "scale",
+          "prompt": "Physical Consistency — Over the past 6 months, how steady has your physical training been?",
+          "options": [
+            { "label": "Mostly sedentary", "score": 0 },
+            { "label": "Sporadic bursts every few weeks", "score": 1 },
+            { "label": "1–2 intentional sessions most weeks", "score": 2 },
+            { "label": "3–4 structured sessions per week consistently", "score": 3 },
+            { "label": "5+ disciplined sessions per week with planned recovery", "score": 4 }
+          ]
+        },
+        {
+          "id": "body-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: In endurance training, what is the primary purpose of 'Zone 2' aerobic training?",
+          "options": [
+            "Maximizing peak 10-second sprint power",
+            "Building mitochondrial density and aerobic base at a conversational pace",
+            "Eliminating the need for strength training",
+            "Training at 95–100% of maximum heart rate"
+          ],
+          "answer": 1,
+          "explanation": "Zone 2 training (roughly conversational pace) efficiently builds capillary and mitochondrial density for long-term aerobic endurance."
+        }
+      ]
+    },
+    {
+      "pillarId": "letters",
+      "intro": "Gauge your command of reading, languages, history, theology, philosophy, and clear persuasive writing.",
+      "suggestions": {
+        "low": [
+          "Start a physical or digital commonplace book and read 15–20 pages of substantive non-fiction or classic literature daily.",
+          "Pick one foreign language and learn its 500 most frequent words with spaced repetition.",
+          "Write one 500-word reflection essay a month to sharpen clarity of thought."
+        ],
+        "mid": [
+          "Tackle a foundational primary text cover to cover (an ancient epic, major theological work, or historical biography) with margin notes.",
+          "Push a second language to conversational B1 level or read a graded novel without constant lookups.",
+          "Memorize a 20-line poem or classic speech and practice delivering a 10-minute talk without notes."
+        ],
+        "high": [
+          "Synthesize your reading into published essays, a commentary, or a structured curriculum for others.",
+          "Read primary sources in a second or classical language.",
+          "Host a small Great Books, theology, or history reading circle."
+        ]
+      },
+      "questions": [
+        {
+          "id": "let-1",
+          "type": "scale",
+          "prompt": "Deep Reading & Great Books — How much substantive literature, history, or philosophy do you read?",
+          "options": [
+            { "label": "I rarely finish full books", "score": 0 },
+            { "label": "A few books a year, mostly light or practical reads", "score": 1 },
+            { "label": "10+ books a year including history, biography, or classic works", "score": 2 },
+            { "label": "Active reader who annotates, keeps notes, and reads primary classics", "score": 3 },
+            { "label": "Extensive lifelong library with deep cross-era synthesis and commonplace notes", "score": 4 }
+          ]
+        },
+        {
+          "id": "let-2",
+          "type": "scale",
+          "prompt": "Foreign or Classical Languages — What is your fluency beyond your native tongue?",
+          "options": [
+            { "label": "Monolingual with no active study", "score": 0 },
+            { "label": "Know basic travel phrases or dabbled in an app", "score": 1 },
+            { "label": "Can read simple texts or hold a basic 5–10 minute conversation (A2)", "score": 2 },
+            { "label": "Conversationally capable and can read books or follow media (B1–B2)", "score": 3 },
+            { "label": "Fluent (C1+) in a second language or working command of 2+ additional tongues", "score": 4 }
+          ]
+        },
+        {
+          "id": "let-3",
+          "type": "scale",
+          "prompt": "Theology, Philosophy & Historical Context — How deeply have you studied enduring human ideas?",
+          "options": [
+            { "label": "Little exposure beyond general school classes", "score": 0 },
+            { "label": "Curious listener of podcasts or occasional articles", "score": 1 },
+            { "label": "Have read foundational scriptures or philosophical texts thoughtfully", "score": 2 },
+            { "label": "Regularly compare commentaries, historical eras, and primary sources", "score": 3 },
+            { "label": "Have taught, written essays, or led seminars on theology, history, or philosophy", "score": 4 }
+          ]
+        },
+        {
+          "id": "let-4",
+          "type": "scale",
+          "prompt": "Writing & Rhetoric — How confidently can you argue a complex idea on paper or aloud?",
+          "options": [
+            { "label": "I avoid long-form writing and public speaking", "score": 0 },
+            { "label": "Comfortable with everyday emails and short messages", "score": 1 },
+            { "label": "Can draft a clear, well-structured essay or presentation when needed", "score": 2 },
+            { "label": "Write persuasively and speak clearly in front of groups without a script", "score": 3 },
+            { "label": "Published writer, frequent speaker, or skilled in classical rhetorical craft", "score": 4 }
+          ]
+        },
+        {
+          "id": "let-5",
+          "type": "scale",
+          "prompt": "Retention & Memory — Do you actively retain what you read (notes, essays, memorized passages)?",
+          "options": [
+            { "label": "I rarely take notes or revisit what I read", "score": 0 },
+            { "label": "Occasional highlights or bookmarks", "score": 1 },
+            { "label": "Keep notebooks or digital notes on books that matter to me", "score": 2 },
+            { "label": "Maintain a structured commonplace book, index, or memorized passages", "score": 3 },
+            { "label": "Actively synthesize notes into original writing, teaching, or reference works", "score": 4 }
+          ]
+        },
+        {
+          "id": "let-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: In classical rhetoric, what is 'Chiasmus' (e.g., 'Ask not what your country can do for you—ask what you can do for your country')?",
+          "options": [
+            "Repeating the same opening words across consecutive clauses",
+            "Reversing the grammatical or conceptual order in an A-B-B-A mirror structure",
+            "Understating a point using double negatives",
+            "Addressing an absent person or abstract idea directly"
+          ],
+          "answer": 1,
+          "explanation": "Chiasmus mirrors ideas in inverted A-B-B-A order to create balance and memorability."
+        }
+      ]
+    },
+    {
+      "pillarId": "science",
+      "intro": "Gauge your mathematical reasoning, scientific literacy, computing/building skills, and strategic thinking.",
+      "suggestions": {
+        "low": [
+          "Learn basic scripting or spreadsheet modeling to automate one real problem in your daily life.",
+          "Pick up a structured strategy game like chess—learn basic checkmates, forks, and pins.",
+          "Grab a star map or 10x50 binoculars and learn to identify 15 constellations and the naked-eye planets."
+        ],
+        "mid": [
+          "Build and deploy a small personal web app, script, or electronics project from scratch.",
+          "Push your chess rating past 1400 rapid by studying endgames and analyzing your own blunders.",
+          "Work through a foundational physics, statistics, or astronomy book and run one hands-on experiment."
+        ],
+        "high": [
+          "Ship open-source software, technical reference writing, or a multi-year quantitative project used by others.",
+          "Combine disciplines—e.g., astrophotography, microcontrollers/IoT in your workshop, or music/data tools.",
+          "Mentor a beginner through their first program, chess tournament, or science project."
+        ]
+      },
+      "questions": [
+        {
+          "id": "sci-1",
+          "type": "scale",
+          "prompt": "Quantitative & Mathematical Reasoning — How comfortable are you with math, statistics, and modeling?",
+          "options": [
+            { "label": "Math feels intimidating beyond basic arithmetic", "score": 0 },
+            { "label": "Comfortable with everyday percentages and basic spreadsheets", "score": 1 },
+            { "label": "Solid algebra/probability intuition; can build useful financial or data models", "score": 2 },
+            { "label": "Strong quantitative fluency (calculus, statistics, or data analysis)", "score": 3 },
+            { "label": "Apply advanced math, engineering, or statistical modeling fluently", "score": 4 }
+          ]
+        },
+        {
+          "id": "sci-2",
+          "type": "scale",
+          "prompt": "Natural Sciences & Astronomy — How well do you understand how the physical world works?",
+          "options": [
+            { "label": "Minimal engagement with science since school", "score": 0 },
+            { "label": "Enjoy popular science videos or documentaries", "score": 1 },
+            { "label": "Solid grasp of core physics, biology, or chemistry principles", "score": 2 },
+            { "label": "Actively read scientific works, observe the night sky, or run hands-on experiments", "score": 3 },
+            { "label": "Deep domain expertise in a natural science or active citizen-science contributor", "score": 4 }
+          ]
+        },
+        {
+          "id": "sci-3",
+          "type": "scale",
+          "prompt": "Computing, Software & Electronics — Can you build or automate digital/electronic systems?",
+          "options": [
+            { "label": "End-user only; never written code or built a circuit", "score": 0 },
+            { "label": "Have tinkered with formulas, small scripts, or basic tech troubleshooting", "score": 1 },
+            { "label": "Can write working scripts, web pages, or basic microcontroller circuits", "score": 2 },
+            { "label": "Have shipped complete apps, tools, or hardware projects independently", "score": 3 },
+            { "label": "Architect complex software/hardware systems used reliably by others", "score": 4 }
+          ]
+        },
+        {
+          "id": "sci-4",
+          "type": "scale",
+          "prompt": "Strategy Games & Structured Calculation (Chess, Go, Bridge, etc.)",
+          "options": [
+            { "label": "Don't play abstract strategy games", "score": 0 },
+            { "label": "Know the rules of chess or similar games casually", "score": 1 },
+            { "label": "Play regularly (~1000–1300 chess level) and study basic tactics", "score": 2 },
+            { "label": "Serious club/online player (~1400–1800) with opening and endgame study", "score": 3 },
+            { "label": "Strong tournament player (1800+) or deep strategic mastery", "score": 4 }
+          ]
+        },
+        {
+          "id": "sci-5",
+          "type": "scale",
+          "prompt": "First-Principles Problem Solving — When faced with an unfamiliar technical problem, how do you respond?",
+          "options": [
+            { "label": "Usually outsource or avoid it", "score": 0 },
+            { "label": "Follow a step-by-step tutorial carefully", "score": 1 },
+            { "label": "Read documentation, test hypotheses, and usually figure it out", "score": 2 },
+            { "label": "Systematically isolate variables and diagnose root causes reliably", "score": 3 },
+            { "label": "Design clean experiments, proofs, or systems from first principles", "score": 4 }
+          ]
+        },
+        {
+          "id": "sci-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: In chess rook endgames, what does Tarrasch's Rule state about where rooks belong?",
+          "options": [
+            "Always on the first rank defending passively",
+            "Behind passed pawns—whether yours or your opponent's",
+            "Directly in front of your own passed pawn",
+            "Traded off as early as possible"
+          ],
+          "answer": 1,
+          "explanation": "Placing a rook behind a passed pawn maximizes its mobility as your pawn advances and restricts an enemy pawn from behind."
+        }
+      ]
+    },
+    {
+      "pillarId": "arts",
+      "intro": "Gauge your musical ear, instrumental/vocal craft, visual drawing, photography, and creative expression.",
+      "suggestions": {
+        "low": [
+          "Carry a pocket sketchbook and draw 10 minutes a day from direct observation—forget perfection, train your eye.",
+          "Start 10 minutes of daily ear training (intervals and major/minor triads) or learn 4 foundational chords on piano or guitar.",
+          "Take a 30-day photo walk shooting in manual mode and print your 3 favorite frames."
+        ],
+        "mid": [
+          "Memorize one classic solo piece (e.g., a Bach Prelude or acoustic arrangement) and record a clean take.",
+          "Practice drawing portraits or architecture en plein air to sharpen proportion and light.",
+          "Produce a cohesive 10-piece creative series—drawings, photographs, or short musical compositions."
+        ],
+        "high": [
+          "Perform a live recital, accompany a soloist, or exhibit/publish a curated body of original work.",
+          "Compose, arrange, or illustrate an original project combining art with another Pillar (e.g., field-sketching nature).",
+          "Mentor a younger musician or artist through fundamentals and critique."
+        ]
+      },
+      "questions": [
+        {
+          "id": "art-1",
+          "type": "scale",
+          "prompt": "Musical Instrument or Voice — What is your current command of making music?",
+          "options": [
+            { "label": "I do not play an instrument or sing formally", "score": 0 },
+            { "label": "Can play simple chords or melodies slowly", "score": 1 },
+            { "label": "Can perform complete songs/pieces cleanly from sheet music or charts", "score": 2 },
+            { "label": "Confident performer with solid repertoire, technique, and sight-reading or improv", "score": 3 },
+            { "label": "Advanced musician—recitals, composing/arranging, or multi-instrumental fluency", "score": 4 }
+          ]
+        },
+        {
+          "id": "art-2",
+          "type": "scale",
+          "prompt": "Musical Ear & Theory — How well do you hear harmony, rhythm, and structure?",
+          "options": [
+            { "label": "Enjoy listening, but no theory or ear training", "score": 0 },
+            { "label": "Can keep steady rhythm and recognize major vs. minor moods", "score": 1 },
+            { "label": "Read basic notation/chords and pick out simple melodies by ear", "score": 2 },
+            { "label": "Identify intervals, chord progressions, and keys reliably by ear", "score": 3 },
+            { "label": "Can transcribe complex music by ear or harmonize/improvise fluently", "score": 4 }
+          ]
+        },
+        {
+          "id": "art-3",
+          "type": "scale",
+          "prompt": "Drawing, Painting & Visual Craft — How trained is your observational eye and hand?",
+          "options": [
+            { "label": "Stick figures only; rarely draw or paint", "score": 0 },
+            { "label": "Doodle occasionally without formal technique", "score": 1 },
+            { "label": "Can sketch objects with reasonable proportion and basic perspective", "score": 2 },
+            { "label": "Keep sketchbooks and produce convincing portraits, landscapes, or finished pieces", "score": 3 },
+            { "label": "Skilled visual artist capable of exhibition-quality work or illustration", "score": 4 }
+          ]
+        },
+        {
+          "id": "art-4",
+          "type": "scale",
+          "prompt": "Photography, Design & Visual Composition — How well do you compose light and form?",
+          "options": [
+            { "label": "Casual phone snapshots only", "score": 0 },
+            { "label": "Notice good lighting and framing when taking photos", "score": 1 },
+            { "label": "Understand exposure (ISO, shutter, aperture) or layout/typography principles", "score": 2 },
+            { "label": "Shoot intentionally in manual mode or design polished visual projects", "score": 3 },
+            { "label": "Produce print-worthy photographic essays, books, or refined visual design", "score": 4 }
+          ]
+        },
+        {
+          "id": "art-5",
+          "type": "scale",
+          "prompt": "Original Creative Output — How often do you actually finish and share creative work?",
+          "options": [
+            { "label": "Almost never create original artistic work", "score": 0 },
+            { "label": "Start creative projects occasionally, rarely finish", "score": 1 },
+            { "label": "Complete a few creative pieces, recordings, or performances each year", "score": 2 },
+            { "label": "Maintain a steady creative practice with finished work I'm proud to show", "score": 3 },
+            { "label": "Prolific body of original art, music, or performances shared publicly", "score": 4 }
+          ]
+        },
+        {
+          "id": "art-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: In Western music theory, how many semitones make up a Perfect Fifth (e.g., C up to G)?",
+          "options": ["5", "6", "7", "8"],
+          "answer": 2,
+          "explanation": "A Perfect Fifth spans 7 semitones (and is the foundation of the Circle of Fifths)."
+        }
+      ]
+    },
+    {
+      "pillarId": "craft",
+      "intro": "Gauge your hands-on self-reliance in home repair, electrical/plumbing, woodworking, and mechanical maintenance.",
+      "suggestions": {
+        "low": [
+          "Assemble a solid starter toolkit (socket set, voltage tester, drill, level) and map/label your home breaker panel.",
+          "Tackle two safe, high-confidence home wins: swap a light switch/outlet and change your car's oil or cabin filter.",
+          "Learn to sharpen a blade or chisel properly—sharp tools transform every physical craft."
+        ],
+        "mid": [
+          "Take on a signature build: a piece of indoor furniture using mortise-and-tenon or dovetail joinery.",
+          "Level up home DIY: install a GFCI outlet, troubleshoot a 3-way switch, or replace your own brake pads and rotors.",
+          "Maintain a written maintenance log for your home and vehicles."
+        ],
+        "high": [
+          "Design and build an heirloom piece of furniture or complete a permitted room/workshop renovation.",
+          "Restore a classic machine, antique, or engine back to reliable service.",
+          "Be the neighbor people call when something breaks—and teach a beginner safe tool habits."
+        ]
+      },
+      "questions": [
+        {
+          "id": "crf-1",
+          "type": "scale",
+          "prompt": "Home DIY, Electrical & Plumbing — How self-reliant are you around a house?",
+          "options": [
+            { "label": "I call a handyman for almost every household fix", "score": 0 },
+            { "label": "Can hang shelves, assemble furniture, and handle minor fixes", "score": 1 },
+            { "label": "Safely replace outlets, switches, faucets, drywall patches, and fixtures", "score": 2 },
+            { "label": "Handle 3-way switches, GFCI circuits, plumbing rough-ins, or room remodels", "score": 3 },
+            { "label": "Capable of full-scope home renovation, subpanels, or trade-grade work", "score": 4 }
+          ]
+        },
+        {
+          "id": "crf-2",
+          "type": "scale",
+          "prompt": "Woodworking & Making — Have you built durable physical objects from raw materials?",
+          "options": [
+            { "label": "No experience with woodworking or physical fabrication", "score": 0 },
+            { "label": "Built a simple box, shelf, or kit project once or twice", "score": 1 },
+            { "label": "Comfortable with saws, drills, finishing, and building sturdy utility pieces", "score": 2 },
+            { "label": "Cut real joinery (dovetails, mortise-and-tenon) and build indoor furniture", "score": 3 },
+            { "label": "Craft heirloom furniture, cabinetry, metalwork, or fine leather/textile goods", "score": 4 }
+          ]
+        },
+        {
+          "id": "crf-3",
+          "type": "scale",
+          "prompt": "Automotive & Mechanical Literacy — How well can you maintain and diagnose machines?",
+          "options": [
+            { "label": "Not comfortable opening the hood beyond windshield washer fluid", "score": 0 },
+            { "label": "Can jump-start a battery, check fluids, and swap a flat tire", "score": 1 },
+            { "label": "Do my own oil changes, filters, wipers, and basic small-engine upkeep", "score": 2 },
+            { "label": "Replace brakes, belts, sensors, and diagnose OBD-II codes", "score": 3 },
+            { "label": "Tackle suspension, timing, clutch, or full mechanical restorations", "score": 4 }
+          ]
+        },
+        {
+          "id": "crf-4",
+          "type": "scale",
+          "prompt": "Tool Craft & Maintenance — How well do you know, care for, and safely operate tools?",
+          "options": [
+            { "label": "Own very few tools and rarely use them", "score": 0 },
+            { "label": "Have a basic household toolbox for occasional repairs", "score": 1 },
+            { "label": "Maintain a well-organized set of hand and power tools used regularly", "score": 2 },
+            { "label": "Sharpen my own blades/chisels, calibrate tools, and respect strict shop safety", "score": 3 },
+            { "label": "Run a capable workshop and restore or tune tools to precision standards", "score": 4 }
+          ]
+        },
+        {
+          "id": "crf-5",
+          "type": "scale",
+          "prompt": "Repair Ethos — When something breaks (appliance, garment, bike, gear), what is your first instinct?",
+          "options": [
+            { "label": "Throw it away and buy a replacement", "score": 0 },
+            { "label": "Look it up briefly, then usually replace it", "score": 1 },
+            { "label": "Take it apart and successfully fix simple failures", "score": 2 },
+            { "label": "Routinely repair appliances, gear, bikes, or electronics using diagrams & meters", "score": 3 },
+            { "label": "Known among friends/family as the person who can fix almost anything", "score": 4 }
+          ]
+        },
+        {
+          "id": "crf-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: In standard North American residential wiring, what minimum copper wire gauge is required for a 20-amp circuit?",
+          "options": ["14 AWG", "12 AWG", "16 AWG", "18 AWG"],
+          "answer": 1,
+          "explanation": "20-amp residential branch circuits require at least 12 AWG copper wire (14 AWG is rated for 15-amp circuits)."
+        }
+      ]
+    },
+    {
+      "pillarId": "field",
+      "intro": "Gauge your comfort in the backcountry, land navigation, gardening, woodcraft, and stewardship of nature.",
+      "suggestions": {
+        "low": [
+          "Learn 5 foundational field knots (bowline, taut-line, clove hitch, trucker's hitch, square) until you can tie them in the dark.",
+          "Grow 3 culinary herbs or vegetables from seed this season and start a small compost bin.",
+          "Take a day hike with a printed topographic map and practice matching contour lines to real hills and valleys."
+        ],
+        "mid": [
+          "Complete a multi-day backpacking trip and practice taking compass bearings with declination adjustment.",
+          "Save heirloom seeds from your garden and preserve a surplus harvest (canning, drying, or fermenting).",
+          "Learn to identify 15 native trees and build a reliable rain-weather tarp shelter and fire."
+        ],
+        "high": [
+          "Earn Wilderness First Aid (WFA) and lead a backcountry trip or off-trail map-and-compass route.",
+          "Design a multi-season food garden, orchard, or composting soil system.",
+          "Pass down outdoor ethics, navigation, and growing skills to youth or neighbors."
+        ]
+      },
+      "questions": [
+        {
+          "id": "fld-1",
+          "type": "scale",
+          "prompt": "Backcountry & Campcraft — How self-sufficient are you sleeping and traveling outdoors?",
+          "options": [
+            { "label": "Rarely spend time outdoors beyond city parks", "score": 0 },
+            { "label": "Enjoy day hikes or casual car camping in fair weather", "score": 1 },
+            { "label": "Can pitch camp, purify water, and cook reliably on overnight trips", "score": 2 },
+            { "label": "Experienced multi-day backpacker comfortable in cold or wet conditions", "score": 3 },
+            { "label": "Capable expedition leader in remote, alpine, or four-season backcountry", "score": 4 }
+          ]
+        },
+        {
+          "id": "fld-2",
+          "type": "scale",
+          "prompt": "Land Navigation — Could you navigate without cell service or GPS?",
+          "options": [
+            { "label": "Completely reliant on phone GPS", "score": 0 },
+            { "label": "Can follow clearly marked trails on a printed park map", "score": 1 },
+            { "label": "Can read topo contour lines, ridges, and valleys accurately", "score": 2 },
+            { "label": "Use a baseplate compass with magnetic declination and triangulate position", "score": 3 },
+            { "label": "Navigate off-trail confidently by map, compass, terrain, and natural cues", "score": 4 }
+          ]
+        },
+        {
+          "id": "fld-3",
+          "type": "scale",
+          "prompt": "Gardening, Soil & Cultivation — How much experience do you have growing food or plants?",
+          "options": [
+            { "label": "Never grown plants or vegetables", "score": 0 },
+            { "label": "Keep a few houseplants or potted herbs alive", "score": 1 },
+            { "label": "Grow vegetables from seed and maintain basic soil/compost", "score": 2 },
+            { "label": "Harvest across multiple seasons, save seeds, and manage pests organically", "score": 3 },
+            { "label": "Run a productive multi-season garden, orchard, bees, or food-preservation system", "score": 4 }
+          ]
+        },
+        {
+          "id": "fld-4",
+          "type": "scale",
+          "prompt": "Knots, Firecraft & Field Skills — How handy are you with rope, blade, and shelter outdoors?",
+          "options": [
+            { "label": "Only know how to tie shoes and basic granny knots", "score": 0 },
+            { "label": "Can build a fire with matches/lighter and tie a couple simple knots", "score": 1 },
+            { "label": "Know 5+ essential knots, safe knife use, and Leave-No-Trace firecraft", "score": 2 },
+            { "label": "Pitch taut tarp shelters, ignite damp-weather fires with ferro rod, and carve woodcraft", "score": 3 },
+            { "label": "Mastery of bushcraft, archery/foraging, or Wilderness First Aid", "score": 4 }
+          ]
+        },
+        {
+          "id": "fld-5",
+          "type": "scale",
+          "prompt": "Naturalist Literacy — How well do you recognize local trees, wildlife, weather, and seasons?",
+          "options": [
+            { "label": "Rarely notice species or weather patterns", "score": 0 },
+            { "label": "Recognize a few common trees and birds", "score": 1 },
+            { "label": "Can identify 10+ native trees/plants and read basic incoming weather", "score": 2 },
+            { "label": "Attentive naturalist who knows local flora, tracks, frost dates, and hazards", "score": 3 },
+            { "label": "Deep ecological literacy—foraging safely, tracking, or teaching natural history", "score": 4 }
+          ]
+        },
+        {
+          "id": "fld-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: On a topographic map, what do V-shaped contour lines pointing UPHILL typically indicate?",
+          "options": [
+            "A ridge or spur",
+            "A valley, draw, or stream",
+            "A flat plateau",
+            "A mountain summit"
+          ],
+          "answer": 1,
+          "explanation": "On topo maps, valleys and streams form V-shapes pointing uphill; ridges/spurs point downhill."
+        }
+      ]
+    },
+    {
+      "pillarId": "hearth",
+      "intro": "Gauge your culinary craft, baking/fermentation, hospitality, personal financial stewardship, and leadership.",
+      "suggestions": {
+        "low": [
+          "Sharpen one good chef's knife on a whetstone and master 5 staple dinners from scratch without a recipe.",
+          "Track every dollar of household cash flow for 90 days and start a dedicated emergency fund.",
+          "Invite friends or neighbors over for a simple, unhurried home-cooked meal this month."
+        ],
+        "mid": [
+          "Culture a wild sourdough starter from scratch and bake a high-hydration country boule.",
+          "Master three classic mother sauces or pan reductions and host a multi-course dinner for 6+ guests.",
+          "Automate long-term investing, audit insurance/beneficiaries, and build a 6-month reserve."
+        ],
+        "high": [
+          "Document your household's original recipes into a family cookbook and explore curing, pastry, or fermentation.",
+          "Mentor a young adult or couple in personal finance, cooking, or calm household leadership.",
+          "Host seasonal community tables that bring people across different circles together."
+        ]
+      },
+      "questions": [
+        {
+          "id": "hrt-1",
+          "type": "scale",
+          "prompt": "Everyday Culinary Craft — How confidently can you cook from raw ingredients?",
+          "options": [
+            { "label": "Rely mostly on takeout, frozen, or packaged meals", "score": 0 },
+            { "label": "Can follow simple recipes for basic meals", "score": 1 },
+            { "label": "Cook wholesome weeknight meals comfortably without relying on recipes", "score": 2 },
+            { "label": "Strong knife skills, heat control, pan sauces, stocks, and multiple cuisines", "score": 3 },
+            { "label": "Execute multi-course seasonal menus, fresh pasta/pastry, or curing effortlessly", "score": 4 }
+          ]
+        },
+        {
+          "id": "hrt-2",
+          "type": "scale",
+          "prompt": "Baking & Fermentation — Have you worked with yeast, sourdough, or lacto-fermentation?",
+          "options": [
+            { "label": "Never baked bread or fermented food from scratch", "score": 0 },
+            { "label": "Baked basic cookies, quick breads, or simple box mixes", "score": 1 },
+            { "label": "Have baked yeast breads, pizza dough, or basic pickles from scratch", "score": 2 },
+            { "label": "Maintain a sourdough starter, use baker's percentages, or ferment regularly", "score": 3 },
+            { "label": "Produce bakery-grade artisan loaves, enriched doughs, or advanced ferments", "score": 4 }
+          ]
+        },
+        {
+          "id": "hrt-3",
+          "type": "scale",
+          "prompt": "Personal Finance & Stewardship — How orderly and resilient is your financial house?",
+          "options": [
+            { "label": "No budget, no tracking, and little emergency cushion", "score": 0 },
+            { "label": "Pay bills on time, but saving and investing are ad hoc", "score": 1 },
+            { "label": "Track spending, avoid high-interest debt, and keep a 3-month emergency fund", "score": 2 },
+            { "label": "6-month reserve, automated index investing, and clear long-term models", "score": 3 },
+            { "label": "High financial margin, estate/insurance organized, and mentor others generously", "score": 4 }
+          ]
+        },
+        {
+          "id": "hrt-4",
+          "type": "scale",
+          "prompt": "Hospitality & Gathering — How actively do you welcome and host others?",
+          "options": [
+            { "label": "Rarely host people at home", "score": 0 },
+            { "label": "Occasionally have close friends or family over casually", "score": 1 },
+            { "label": "Regularly host dinners or gatherings where guests feel genuinely cared for", "score": 2 },
+            { "label": "Smoothly host 6–10+ guests for multi-course meals or holiday tables", "score": 3 },
+            { "label": "Known for warm, memorable hospitality that anchors a wider community", "score": 4 }
+          ]
+        },
+        {
+          "id": "hrt-5",
+          "type": "scale",
+          "prompt": "Leadership, Mentoring & Civic Life — How actively do you serve or guide others?",
+          "options": [
+            { "label": "Mostly focused on solo pursuits right now", "score": 0 },
+            { "label": "Help out when asked in family or work settings", "score": 1 },
+            { "label": "Contribute steadily to a community group, church, team, or neighborhood", "score": 2 },
+            { "label": "Actively lead teams, teach classes, or mentor younger peers", "score": 3 },
+            { "label": "Trusted steward and mentor who builds enduring institutions or communities", "score": 4 }
+          ]
+        },
+        {
+          "id": "hrt-k1",
+          "type": "knowledge",
+          "prompt": "Knowledge Check: Why should you pat meat thoroughly dry before searing it in a hot pan?",
+          "options": [
+            "To remove flavor compounds from the surface",
+            "Because surface water turns to steam at 212°F and delays Maillard browning",
+            "To keep the pan below 200°F",
+            "To make the interior cook faster"
+          ],
+          "answer": 1,
+          "explanation": "Moisture must evaporate before the surface exceeds ~280–300°F where the Maillard browning reaction develops rich flavor."
+        }
+      ]
+    }
+  ]
+}

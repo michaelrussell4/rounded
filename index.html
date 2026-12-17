@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rounded — The Seven Arts Mastery Ledger</title>
-  <meta name="description" content="A classic, dignified mastery ledger across the Seven Arts — track skills, benchmarks, showcase proof, and verified Knowledge Trials." />
+  <title>Rounded — How Well-Rounded Are You?</title>
+  <meta name="description" content="An extensive 42-question Renaissance assessment across the Seven Arts. Discover your compass, strengths, blind spots, archetype, and personalized next steps." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,46 +13,38 @@
   <link rel="stylesheet" href="css/components.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header no-print">
     <div class="header-inner">
-      <div class="brand" id="brandHome" title="Return to Compass">
+      <div class="brand" id="brandHome" title="Return to Overview">
         <img src="assets/logo.svg" alt="Rounded Seven-Letter Heptagon Emblem" class="brand-logo-svg" width="44" height="44" />
         <div class="brand-text">
           <span class="brand-title">R·O·U·N·D·E·D</span>
-          <span class="brand-sub">The Seven Arts Ledger</span>
+          <span class="brand-sub">The Seven Arts Gauge</span>
         </div>
       </div>
 
       <nav class="main-nav" aria-label="Primary">
-        <button class="nav-btn active" data-view="compass">Compass</button>
-        <button class="nav-btn" data-view="canon">The Canon</button>
-        <button class="nav-btn" data-view="workshop">Workshop</button>
-        <button class="nav-btn" data-view="trials">Trials</button>
-        <button class="nav-btn" data-view="leaderboards">Leaderboards</button>
+        <button class="nav-btn active" data-view="intro">Overview</button>
+        <button class="nav-btn" data-view="quiz">Assessment</button>
+        <button class="nav-btn" data-view="report">My Report</button>
       </nav>
 
       <div class="header-actions">
-        <button class="sync-pill" id="syncSettingsBtn" title="Configure Google Apps Script sync">
-          ● Local Mode
-        </button>
+        <span class="sync-pill" id="headerProgressPill" title="Assessment completion">0 / 42 Answered</span>
       </div>
     </div>
   </header>
 
   <main class="container" id="appRoot">
-    <div class="card" style="text-align:center;padding:2.5rem;">Loading the Seven Arts Ledger…</div>
+    <div class="card" style="text-align:center;padding:2.5rem;">Loading the Seven Arts Assessment…</div>
   </main>
 
-  <footer class="site-footer">
-    <strong>Rounded</strong> — Breadth of curiosity, depth of craft. Local-first ledger with optional Google Apps Script sync.
+  <footer class="site-footer no-print">
+    <strong>R·O·U·N·D·E·D</strong> — Seven letters, seven classical arts. Runs 100% locally in your browser with no account required.
   </footer>
 
-  <div id="modalRoot" class="hidden"></div>
-
-  <script src="js/state.js"></script>
-  <script src="js/scoring.js"></script>
   <script src="js/radar.js"></script>
-  <script src="js/api.js"></script>
+  <script src="js/report.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

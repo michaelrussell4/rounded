@@ -1,53 +1,25 @@
-# Rounded
+# R·O·U·N·D·E·D — The Seven Arts Assessment
 
-**A Renaissance-inspired mastery ledger across the Seven Arts.**
+**How well-rounded are you?**
 
-Rounded helps curious people cultivate breadth *and* depth across life — from running, climbing, and swordplay to piano, theology, woodworking, gardening, and cooking — without turning curiosity into cartoonish streak-guilt.
+**Rounded** is a clean, zero-account Renaissance assessment across **The Seven Arts** (matching the seven letters of *R·O·U·N·D·E·D*). Answer 42 grounded questions across seven classical pillars—combining real-world capability ladders and literacy checks—to receive your live **7-Point Da Vinci Compass**, **Renaissance Score**, **Archetype**, **Strengths**, **Blind Spots**, and **personalized next steps**.
 
-## The Seven Arts (Fixed Pillars)
+- **Live Site:** https://michaelrussell4.github.io/rounded/
 
-Grounded in the classical *Seven Liberal Arts*, the *Seven Mechanical Arts*, and *Gymnastike*:
+## The Seven Arts
 
-1. **Body & Sport** — Athletics, endurance, strength, climbing, martial arts
-2. **Letters & Lore** — Languages, literature, theology, philosophy, history, rhetoric
-3. **Science & Strategy** — Math, STEM, computing, electronics, chess & strategy
-4. **Arts & Music** — Instruments, ear training, composition, drawing, photography
-5. **Craft & Trades** — Woodworking, home DIY, electrical, automotive, leatherwork
-6. **Field & Nature** — Backpacking, navigation, gardening, foraging, archery
-7. **Hearth & Stewardship** — Cooking, sourdough baking, hospitality, finance, leadership
+1. **Body & Sport** *(Gymnastike)* — Running, strength, climbing, martial arts, mobility
+2. **Letters & Lore** *(Trivium)* — Reading, foreign languages, theology, philosophy, rhetoric
+3. **Science & Strategy** *(Quadrivium)* — Math, natural sciences, computing, chess & strategy
+4. **Arts & Music** *(Mousike)* — Instruments, musical ear, drawing, photography, creative output
+5. **Craft & Trades** *(Ars Mechanica)* — Home DIY, electrical, woodworking, automotive, repair ethos
+6. **Field & Nature** *(Agricultura & Venatio)* — Backpacking, land navigation, gardening, knots & campcraft
+7. **Hearth & Stewardship** *(Oikonomia)* — Cooking, baking/fermentation, personal finance, hospitality, leadership
 
-## 3-Layer Taxonomy
+## Features
 
-- **Layer 1 — Fixed Pillars:** The 7 Pillars keep every Compass chart and leaderboard comparable.
-- **Layer 2 — The Canon (`data/canon.json`):** Curated disciplines with 4 classical ranks (*Apprentice → Journeyman → Craftsman → Master*). Counts toward Ranked Leaderboards.
-- **Layer 3 — The Workshop:** Community-proposed and personal uncanonized pursuits tagged to a Pillar. Users can adopt them onto their profile and upvote favorites toward Canonization (10+ votes).
-
-## Features in This Skeleton
-
-- **7-Point Da Vinci Compass (`js/radar.js`):** Live SVG heptagon showing breadth and depth.
-- **Honor System + Proof Showcase:** Check off Canon benchmarks with optional reflection notes, dates, and photo/showcase URLs.
-- **Optional Knowledge Trials (`data/trials.json`):** Built-in guild examinations that award a **Verified Theory Crest**.
-- **Breadth-Weighted Leaderboard:** Rewards balanced growth across all 7 Pillars (`(Feats × 10 + Trials × 25) × Breadth Multiplier`).
-- **Local-First + Phase 2 Cloud Sync:** Works immediately in `localStorage` with JSON export/import, plus a ready-to-deploy Google Apps Script skeleton (`backend/Code.gs`) for Google Sheets + Google Sign-In sync.
-
-## Project Structure
-
-```text
-rounded/
-├── index.html
-├── css/
-│   ├── theme.css
-│   └── components.css
-├── data/
-│   ├── pillars.json
-│   ├── canon.json
-│   └── trials.json
-├── js/
-│   ├── state.js
-│   ├── scoring.js
-│   ├── radar.js
-│   ├── api.js
-│   └── app.js
-└── backend/
-    └── Code.gs
-```
+- **42-Question Guided Assessment:** 7 clean pillar chapters (5 concrete capability prompts + 1 real-world Knowledge Check per pillar), saved automatically to `localStorage`.
+- **7-Point Da Vinci Compass (`js/radar.js`):** Custom SVG heptagon plotting your breadth and depth across all seven pillars.
+- **Depth + Balance Scoring (`js/report.js`):** Rewards both high capability and evenness across domains (`Depth Avg`, `Balance Index`, and overall `Renaissance Score / 100`).
+- **Classical Archetypes & Tailored Roadmap:** Matches your top pillars to an archetype (e.g., *The Da Vinci Tinkerer*, *The Philosopher-Athlete*, *The Homestead Maker*, *The Harmonious All-Rounder*), highlights your top 2 strengths & bottom 2 blind spots, and offers concrete next-step suggestions calibrated to your current tier.
+- **Shareable & Printable:** Copy a plain-text summary card to your clipboard or print/save as a clean PDF.
